@@ -63,19 +63,20 @@ Scored 2026-05-13 EOD:
 | 3 | Useful tool OR 5 pages | ✅ | The aggregator itself |
 | 4 | Basic SEO hygiene | ✅ | `app/sitemap.ts`, `app/robots.ts`, canonical metadata via `metadataBase` + `alternates.canonical` |
 | 5 | Human quality pass | ✅ | Headlines from attributed RSS; no fabricated content |
-| 6 | Analytics installed | ⏳ | Component wired (`src/components/analytics.tsx`); activates the moment `NEXT_PUBLIC_GA4_ID` is set in Vercel |
-| 7 | Search Console connected + sitemap submitted | ⏳ | Wire `NEXT_PUBLIC_GSC_VERIFICATION` in Vercel, then submit sitemap from SC dashboard |
+| 6 | Analytics installed | ✅ | `NEXT_PUBLIC_GA4_ID=G-QDYR2W2PG5` set in Vercel (Day 5, 2026-05-15) + production redeployed. Verified live: gtag.js fires with privacy defaults (anonymize_ip, no Google signals, no ad-personalization). |
+| 7 | Search Console connected + sitemap submitted | ⏳ | `NEXT_PUBLIC_GSC_VERIFICATION` still pending. Optional polish — does not block the §5 gate. |
 | 8 | One primary conversion action | ✅ | Daily-brief subscribe form |
 | 9 | Compliance footer | ✅ | Privacy link + contact + affiliate disclosure + Hub link in `src/app/page.tsx` footer; full statement at `/privacy` |
 | 10 | Launch log + portfolio + TrustCore wiring | ✅ | This file + `roadmap.yaml` entry; TrustCore wiring opportunistic per §2 |
 
-**To flip `counts_toward_total: true` in the 50by50 roadmap:**
+**Status:** flipped to `counts_toward_total: true` in `roadmap.yaml` on Day 7 (2026-05-17). Counted launch #3.
 
-1. Set `NEXT_PUBLIC_GA4_ID` in Vercel project settings (e.g. `G-XXXXXXXX`).
-2. Set `NEXT_PUBLIC_GSC_VERIFICATION` in Vercel with the meta-tag value from Google Search Console, OR add a DNS TXT record on the apex domain for domain-property verification.
-3. Submit the sitemap URL (`/sitemap.xml`) in Search Console.
+Items still pending (no longer gate-blocking, just polish):
+
+1. ~~Set `NEXT_PUBLIC_GA4_ID` in Vercel project settings.~~ Done Day 5 — `G-QDYR2W2PG5`.
+2. Set `NEXT_PUBLIC_GSC_VERIFICATION` in Vercel with the meta-tag value from Google Search Console.
+3. Submit the sitemap URL (`/sitemap.xml`) in Search Console once verification lands.
 4. Replace the `hello@trustcore.systems` placeholder in `src/app/page.tsx` and `src/app/privacy/page.tsx` with the real contact address.
-5. Update the 50by50 `roadmap.yaml` entry: `counts_toward_total: true`.
 
 ## Risk / kill criteria
 
@@ -90,3 +91,13 @@ Scored 2026-05-13 EOD:
 - SEO hygiene + privacy stub + analytics scaffolding + this launch log added EOD per the §5 gate close-out plan.
 
 Pending Thursday: GA4 ID + Search Console verification + real contact address. Once those land, `counts_toward_total` flips to `true` in the 50by50 roadmap.
+
+## Day-5 update (2026-05-15)
+
+- **GA4 landed.** `NEXT_PUBLIC_GA4_ID=G-QDYR2W2PG5` set in Vercel (production + preview + development) via the Vercel API with a Pro-team-scoped token. Latest production deployment re-triggered; READY in ~60s. The `analytics.tsx` component activated; gtag.js verified live in HTML.
+- **§5 gate item #6 closes.** Analytics line of the gate now ✅. Gate moves from 8/10 to 9/10; the remaining ⏳ (Search Console) is optional polish per the 50by50 §5 rules — does not block a counted launch.
+
+## Day-7 update (2026-05-17)
+
+- **Flipped to counted launch #3.** `counts_toward_total: true` in `roadmap.yaml`; `trackers/portfolio.md` scoreboard bumped 2 → 3; this LAUNCH_LOG's flip checklist annotated.
+- **Remaining polish (non-gate-blocking):** contact-email placeholder replacement, GSC verification + sitemap submission, optional `media.50by50.dev` custom subdomain.
