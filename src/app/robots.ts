@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site-url";
 
 /**
  * robots.ts — generates /robots.txt at build/request time.
@@ -8,8 +9,7 @@ import type { MetadataRoute } from "next";
  * disallow. API routes excluded from crawl by convention.
  */
 export default function robots(): MetadataRoute.Robots {
-  const base =
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://trustcore-media.vercel.app";
+  const base = SITE_URL;
   return {
     rules: {
       userAgent: "*",

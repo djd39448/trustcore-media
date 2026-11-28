@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { SITE_HOSTNAME } from "@/lib/site-url";
 
 /**
  * Analytics — GA4 + Search Console.
@@ -12,6 +13,12 @@ import Script from "next/script";
  *
  * When neither env var is set, this component renders nothing. Safe to
  * keep in every build; activates the moment the IDs land in Vercel.
+ *
+ * GA4 only sends from the live site. The ID is baked into every build
+ * (previews and local dev included), so the snippet checks the browser's
+ * hostname against SITE_HOSTNAME before it loads gtag.js. On any other
+ * host nothing is requested from Google and window.gtag stays undefined.
+ * The check runs in the browser so routes stay statically rendered.
  *
  * Privacy posture matches the rest of the site: no analytics on user
  * answer values (there aren't any here, but the principle holds),
@@ -27,24 +34,25 @@ export function Analytics() {
         <meta name="google-site-verification" content={gscToken} />
       )}
       {ga4Id && (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
-            strategy="afterInteractive"
-          />
-          <Script id="ga4-init" strategy="afterInteractive">
-            {`
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`
+            (function () {
+              if (window.location.hostname !== ${JSON.stringify(SITE_HOSTNAME)}) return;
+              var tag = document.createElement('script');
+              tag.async = true;
+              tag.src = 'https://www.googletagmanager.com/gtag/js?id=${ga4Id}';
+              document.head.appendChild(tag);
               window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${ga4Id}', {
+              window.gtag = function gtag(){window.dataLayer.push(arguments);};
+              window.gtag('js', new Date());
+              window.gtag('config', '${ga4Id}', {
                 anonymize_ip: true,
                 allow_google_signals: false,
                 allow_ad_personalization_signals: false
               });
-            `}
-          </Script>
-        </>
+            })();
+          `}
+        </Script>
       )}
     </>
   );

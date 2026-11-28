@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site-url";
 
 /**
  * sitemap.ts — generates /sitemap.xml at build/request time.
@@ -10,8 +11,7 @@ import type { MetadataRoute } from "next";
  * (e.g. /about, /sources/, /briefs/<date>).
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base =
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://trustcore-media.vercel.app";
+  const base = SITE_URL;
   const now = new Date();
   return [
     {
